@@ -18,6 +18,7 @@ function MapView({ image, onBack }) {
   const zoomRef = useRef(1)
   const [pins, setPins] = useState([])
   const nextPinId = useRef(0)
+  const [openPinId, setOpenPinId] = useState(null)
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -125,6 +126,7 @@ function MapView({ image, onBack }) {
   function handlePointerMove(e) {
     const drag = dragRef.current
     if (!drag || e.pointerId !== drag.pointerId) return
+    setOpenPinId(null)
     if (!drag.started && !(e.buttons & 1)) {
       dragRef.current = null
       return
@@ -166,6 +168,15 @@ function MapView({ image, onBack }) {
     if (!size || x < 0 || y < 0 || x > size.width || y > size.height) return
     const id = nextPinId.current++
     setPins((pins) => [...pins, { id, x, y }])
+    setOpenPinId(id)
+  }
+
+  function togglePin(id) {
+    if (openPinId === id) {
+      setOpenPinId(false);
+    } else {
+      setOpenPinId(id);
+    }
   }
 
   return (
@@ -196,7 +207,7 @@ function MapView({ image, onBack }) {
               />
             )}
             {pins.map((pin) => (
-              <Pin key={pin.id} x={pin.x} y={pin.y} />
+              <Pin key={pin.id} x={pin.x} y={pin.y} open={openPinId === pin.id} onToggle={() => togglePin(pin.id)} />
             ))}
           </div>
         </div>

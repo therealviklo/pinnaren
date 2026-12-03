@@ -1,18 +1,17 @@
 import './Pin.css'
 
-function onClick() {
-  alert("Test");
-}
-
-function Pin({ x, y }) {
+function Pin({ x, y, open, onToggle }) {
   return (
     <div
       className="pin"
       style={{ left: x, top: y }}
-      onClick={onClick}
+      onClick={onToggle}
       draggable={false}
       onDragStart={(e) => e.preventDefault()}
     >
+      {open && <div className="pin-box">
+        Pin
+      </div>}
       📍
     </div>
   )
