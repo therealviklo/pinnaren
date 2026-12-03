@@ -16,6 +16,7 @@ function MapView({ image, onBack }) {
   const [size, setSize] = useState(null)
   const [zoom, setZoom] = useState(1)
   const zoomRef = useRef(1)
+  const [pins, setPins] = useState([])
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -151,7 +152,10 @@ function MapView({ image, onBack }) {
                 onLoad={(e) => setSize({ width: e.target.naturalWidth, height: e.target.naturalHeight })}
               />
             )}
-            < Pin x={400} y={250} />
+            <Pin x={400} y={250} />
+            {pins.map((pin) => (
+              <Pin key={pin.id} x={pin.x} y={pin.y} />
+            ))}
           </div>
         </div>
       </div>
