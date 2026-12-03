@@ -17,6 +17,7 @@ function MapView({ image, onBack }) {
   const [zoom, setZoom] = useState(1)
   const zoomRef = useRef(1)
   const [pins, setPins] = useState([])
+  const nextPinId = useRef(0)
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -141,7 +142,19 @@ function MapView({ image, onBack }) {
     if (drag.started) {
       viewportRef.current.releasePointerCapture(e.pointerId)
       setDragging(false)
+      return
     }
+    if (e.type !== 'pointerup' || e.target.closest('.pin')) return
+    addPinAt(e.clientX, e.clientY)
+  }
+
+  function addPinAt(clientX, clientY) {
+    const canvasRect = canvasRef.current.getBoundingClientRect()
+    const x = (clientX - canvasRect.left) / zoomRef.current
+    const y = (clientY - canvasRect.top) / zoomRef.current
+    if (!size || x < 0 || y < 0 || x > size.width || y > size.height) return
+    const id = nextPinId.current++
+    setPins((pins) => [...pins, { id, x, y }])
   }
 
   return (
@@ -169,7 +182,6 @@ function MapView({ image, onBack }) {
                 onLoad={(e) => setSize({ width: e.target.naturalWidth, height: e.target.naturalHeight })}
               />
             )}
-            <Pin x={400} y={250} />
             {pins.map((pin) => (
               <Pin key={pin.id} x={pin.x} y={pin.y} />
             ))}
