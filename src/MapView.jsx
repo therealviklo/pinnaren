@@ -104,9 +104,16 @@ function MapView({ image, onBack }) {
   const DRAG_THRESHOLD = 4
 
   function handlePointerDown(e) {
-    if (e.pointerType === 'touch' || e.button !== 0) return
+    if (e.button !== 0) return
+    if (dragRef.current) {
+      // Pinch
+      if (e.pointerType === 'touch') dragRef.current = null
+      return
+    }
     const viewport = viewportRef.current
     dragRef.current = {
+      pointerId: e.pointerId,
+      touch: e.pointerType === 'touch',
       x: e.clientX,
       y: e.clientY,
       scrollLeft: viewport.scrollLeft,
@@ -117,7 +124,7 @@ function MapView({ image, onBack }) {
 
   function handlePointerMove(e) {
     const drag = dragRef.current
-    if (!drag) return
+    if (!drag || e.pointerId !== drag.pointerId) return
     if (!drag.started && !(e.buttons & 1)) {
       dragRef.current = null
       return
@@ -127,6 +134,10 @@ function MapView({ image, onBack }) {
     const dy = e.clientY - drag.y
     if (!drag.started) {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return
+      if (drag.touch) {
+        dragRef.current = null
+        return
+      }
       drag.started = true
       viewport.setPointerCapture(e.pointerId)
       setDragging(true)
@@ -137,7 +148,7 @@ function MapView({ image, onBack }) {
 
   function handlePointerUp(e) {
     const drag = dragRef.current
-    if (!drag) return
+    if (!drag || e.pointerId !== drag.pointerId) return
     dragRef.current = null
     if (drag.started) {
       viewportRef.current.releasePointerCapture(e.pointerId)
