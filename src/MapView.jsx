@@ -99,6 +99,9 @@ function MapView({ image, onBack }) {
     }
   }, [])
 
+  // How many pixels you have to move the cursor before it treats it as a real drag
+  const DRAG_THRESHOLD = 4
+
   function handlePointerDown(e) {
     if (e.pointerType === 'touch' || e.button !== 0) return
     const viewport = viewportRef.current
@@ -107,24 +110,38 @@ function MapView({ image, onBack }) {
       y: e.clientY,
       scrollLeft: viewport.scrollLeft,
       scrollTop: viewport.scrollTop,
+      started: false,
     }
-    viewport.setPointerCapture(e.pointerId)
-    setDragging(true)
   }
 
   function handlePointerMove(e) {
     const drag = dragRef.current
     if (!drag) return
+    if (!drag.started && !(e.buttons & 1)) {
+      dragRef.current = null
+      return
+    }
     const viewport = viewportRef.current
-    viewport.scrollLeft = drag.scrollLeft - (e.clientX - drag.x)
-    viewport.scrollTop = drag.scrollTop - (e.clientY - drag.y)
+    const dx = e.clientX - drag.x
+    const dy = e.clientY - drag.y
+    if (!drag.started) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return
+      drag.started = true
+      viewport.setPointerCapture(e.pointerId)
+      setDragging(true)
+    }
+    viewport.scrollLeft = drag.scrollLeft - dx
+    viewport.scrollTop = drag.scrollTop - dy
   }
 
   function handlePointerUp(e) {
-    if (!dragRef.current) return
+    const drag = dragRef.current
+    if (!drag) return
     dragRef.current = null
-    viewportRef.current.releasePointerCapture(e.pointerId)
-    setDragging(false)
+    if (drag.started) {
+      viewportRef.current.releasePointerCapture(e.pointerId)
+      setDragging(false)
+    }
   }
 
   return (

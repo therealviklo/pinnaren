@@ -10,7 +10,6 @@ function Pin({ x, y }) {
       className="pin"
       style={{ left: x, top: y }}
       onClick={onClick}
-      onPointerDown={(e) => e.stopPropagation()}
       draggable={false}
       onDragStart={(e) => e.preventDefault()}
     >
