@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import Pin from './Pin'
 import './MapView.css'
 
 const MIN_ZOOM = 0.1
@@ -150,7 +151,7 @@ function MapView({ image, onBack }) {
                 onLoad={(e) => setSize({ width: e.target.naturalWidth, height: e.target.naturalHeight })}
               />
             )}
-            {/* <div className="map-pin" style={{ left: 400, top: 250 }}>📍</div> */}
+            < Pin x={400} y={250} />
           </div>
         </div>
       </div>
