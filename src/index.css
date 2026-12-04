@@ -50,6 +50,11 @@
   }
 }
 
+html {
+  /* This disables zooming on phones */
+  touch-action: pan-x pan-y;
+}
+
 body {
   margin: 0;
 }
