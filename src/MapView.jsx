@@ -167,13 +167,17 @@ function MapView({ image, onBack }) {
     const y = (clientY - canvasRect.top) / zoomRef.current
     if (!size || x < 0 || y < 0 || x > size.width || y > size.height) return
     const id = nextPinId.current++
-    setPins((pins) => [...pins, { id, x, y }])
+    setPins((pins) => [...pins, { id, x, y, name: '' }])
     setOpenPinId(id)
+  }
+
+  function renamePin(id, name) {
+    setPins((pins) => pins.map((p) => (p.id === id ? { ...p, name } : p)))
   }
 
   function togglePin(id) {
     if (openPinId === id) {
-      setOpenPinId(false);
+      setOpenPinId(null);
     } else {
       setOpenPinId(id);
     }
@@ -207,7 +211,7 @@ function MapView({ image, onBack }) {
               />
             )}
             {pins.map((pin) => (
-              <Pin key={pin.id} x={pin.x} y={pin.y} open={openPinId === pin.id} onToggle={() => togglePin(pin.id)} />
+              <Pin key={pin.id} x={pin.x} y={pin.y} name={pin.name} onRename={(name) => renamePin(pin.id, name)} open={openPinId === pin.id} onToggle={() => togglePin(pin.id)} />
             ))}
           </div>
         </div>

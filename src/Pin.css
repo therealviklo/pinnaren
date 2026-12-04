@@ -12,3 +12,8 @@
   padding: 0.3em;
   border-radius: 0.3em;
 }
+
+.pin-name {
+  min-width: 3em;
+  field-sizing: content;
+}
