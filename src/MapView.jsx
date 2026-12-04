@@ -19,6 +19,7 @@ function MapView({ image, onBack }) {
   const [pins, setPins] = useState([])
   const nextPinId = useRef(0)
   const [openPinId, setOpenPinId] = useState(null)
+  const [newPinId, setNewPinId] = useState(null)
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -169,6 +170,7 @@ function MapView({ image, onBack }) {
     const id = nextPinId.current++
     setPins((pins) => [...pins, { id, x, y, name: '' }])
     setOpenPinId(id)
+    setNewPinId(id)
   }
 
   function renamePin(id, name) {
@@ -176,6 +178,7 @@ function MapView({ image, onBack }) {
   }
 
   function togglePin(id) {
+    setNewPinId(null)
     if (openPinId === id) {
       setOpenPinId(null);
     } else {
@@ -211,7 +214,16 @@ function MapView({ image, onBack }) {
               />
             )}
             {pins.map((pin) => (
-              <Pin key={pin.id} x={pin.x} y={pin.y} name={pin.name} onRename={(name) => renamePin(pin.id, name)} open={openPinId === pin.id} onToggle={() => togglePin(pin.id)} />
+              <Pin
+                key={pin.id}
+                x={pin.x}
+                y={pin.y}
+                name={pin.name}
+                onRename={(name) => renamePin(pin.id, name)}
+                open={openPinId === pin.id}
+                onToggle={() => togglePin(pin.id)}
+                autoFocus={pin.id === newPinId}
+              />
             ))}
           </div>
         </div>

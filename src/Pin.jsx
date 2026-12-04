@@ -1,6 +1,6 @@
 import './Pin.css'
 
-function Pin({ x, y, name, onRename, open, onToggle }) {
+function Pin({ x, y, name, onRename, open, onToggle, autoFocus }) {
   return (
     <div
       className="pin"
@@ -13,7 +13,7 @@ function Pin({ x, y, name, onRename, open, onToggle }) {
         <input
           className="pin-name"
           value={name}
-          autoFocus
+          autoFocus={autoFocus}
           onChange={(e) => onRename(e.target.value)}
         />
       </div>}
