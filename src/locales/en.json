@@ -16,6 +16,7 @@
     "label": "Language"
   },
   "map": {
-    "back": "Back"
+    "back": "Back",
+    "default-pin-name": "Pin"
   }
 }

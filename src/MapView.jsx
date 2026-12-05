@@ -186,6 +186,12 @@ function MapView({ image, onBack }) {
     }
   }
 
+  function removePin(id) {
+    setPins((pins) => pins.filter((p) => p.id !== id));
+    if (openPinId === id) setOpenPinId(null);
+    if (newPinId === id) setNewPinId(null);
+  }
+
   return (
     <section className="map-view">
       <div
@@ -223,6 +229,7 @@ function MapView({ image, onBack }) {
                 open={openPinId === pin.id}
                 onToggle={() => togglePin(pin.id)}
                 autoFocus={pin.id === newPinId}
+                onRemove={() => removePin(pin.id)}
               />
             ))}
           </div>

@@ -16,6 +16,7 @@
     "label": "Språk"
   },
   "map": {
-    "back": "Tillbaka"
+    "back": "Tillbaka",
+    "default-pin-name": "Pin"
   }
 }
